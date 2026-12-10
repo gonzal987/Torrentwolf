@@ -1,0 +1,109 @@
+HOW TO PUBLISH TORRENTWOLF ON GITHUB (step by step, for the project owner)
+=========================================================================
+
+You can delete this file before publishing if you do not want it in the repository.
+(It is written in English; paste it into a translator if you need it in another language.)
+
+
+STEP 0 - BEFORE YOU PUBLISH: SAFETY CHECKLIST
+---------------------------------------------
+  [ ] The "datos" folder, "Descargas" folder, "instalacion.log" and "clave_tmdb.txt" must NOT be uploaded.
+      The included .gitignore already excludes them. "datos" can contain your settings and the local aMule password.
+  [ ] Do not put passwords, API keys, personal links or accounts anywhere in the code or in the issues.
+  [ ] Open LICENSE and replace "Torrentwolf contributors" with your name or nickname if you want.
+      (MIT is a permissive license: others can use and modify the code. Change it if you prefer another license.)
+  [ ] Keep the "Legal notice" of README.md. Do not add links to sites that distribute copyrighted content:
+      GitHub removes such repositories and the account can be suspended.
+  [ ] Run the tests once (see README.md) if you changed something.
+
+
+STEP 1 - CREATE A GITHUB ACCOUNT AND INSTALL GIT
+------------------------------------------------
+  1. Create a free account at https://github.com/signup
+  2. Install Git for Windows: https://git-scm.com/download/win (accept the default options).
+     (Prefer buttons instead of commands? Install "GitHub Desktop" from https://desktop.github.com and
+      jump to the section "ALTERNATIVE: GITHUB DESKTOP" below.)
+
+
+STEP 2 - CREATE THE EMPTY REPOSITORY ON GITHUB
+----------------------------------------------
+  1. Log in and click the "+" (top right) -> "New repository".
+  2. Repository name:  Torrentwolf
+     Description:      Fast torrent client with built-in antivirus, eD2K/Kad (eMule) and link capturer
+     Choose "Public".
+  3. IMPORTANT: do NOT tick "Add a README", ".gitignore" or "license" (the project already has them).
+  4. Click "Create repository". GitHub shows you the repository URL, like:
+        https://github.com/YOUR-USER/Torrentwolf.git
+
+
+STEP 3 - UPLOAD THE PROJECT FROM THE COMMAND LINE
+-------------------------------------------------
+Open "Git Bash" (or PowerShell) inside the Torrentwolf folder (right click -> "Open Git Bash here") and run:
+
+    git init
+    git add .
+    git status                (check: "datos" and "Descargas" must NOT appear in the list)
+    git commit -m "First release: Torrentwolf"
+    git branch -M main
+    git remote add origin https://github.com/YOUR-USER/Torrentwolf.git
+    git push -u origin main
+
+Replace YOUR-USER with your GitHub user name.
+The first time, Git opens a browser window to log in (or asks for a "personal access token" instead of a password:
+GitHub -> Settings -> Developer settings -> Personal access tokens -> Generate new token, permission "repo").
+
+If Git says "Please tell me who you are", run (once):
+    git config --global user.name  "Your Name"
+    git config --global user.email "you@example.com"
+
+
+ALTERNATIVE: GITHUB DESKTOP (no commands)
+-----------------------------------------
+  1. Open GitHub Desktop and sign in.
+  2. File -> "Add local repository..." -> choose the Torrentwolf folder -> if it says it is not a repository,
+     click "create a repository" there.
+  3. Check the list of changed files (no "datos" / "Descargas" folders). Write a summary
+     ("First release") and click "Commit to main".
+  4. Click "Publish repository", keep it Public, and publish.
+
+
+STEP 4 - MAKE THE PAGE LOOK GOOD
+--------------------------------
+On the repository page:
+  - The README.md is shown automatically (with the screenshots from docs/screenshots).
+  - Click the gear next to "About": add a description and "Topics", for example:
+        torrent, bittorrent, antivirus, emule, kad, ed2k, libtorrent, python, customtkinter, downloader
+  - Settings -> Features: enable "Issues" (so people can report bugs).
+  - Optional: Add a "Releases" entry (right side -> "Create a new release"): tag "v1.0.0", title "Torrentwolf 1.0",
+    write a short description. GitHub attaches the source ZIP automatically.
+
+
+STEP 5 - UPDATE THE PROJECT LATER
+---------------------------------
+After you change files:
+
+    git add .
+    git commit -m "Describe what you changed"
+    git push
+
+(GitHub Desktop: write a summary -> "Commit to main" -> "Push origin".)
+
+
+COMMON PROBLEMS
+---------------
+  - "remote origin already exists":           git remote set-url origin https://github.com/YOUR-USER/Torrentwolf.git
+  - "failed to push some refs" / "rejected":   you created the repository WITH a README. Run:  git pull origin main --allow-unrelated-histories
+                                               and then  git push -u origin main
+  - "src refspec main does not match any":     you have no commit yet. Run  git add .  and  git commit -m "First release"  first.
+  - "Authentication failed":                   use a personal access token (see Step 3) or sign in with GitHub Desktop.
+  - I uploaded a password or private file by mistake: change that password immediately (deleting the file is not enough
+                                               because Git keeps history), then ask for help removing it from the history
+                                               (git filter-repo) or delete and recreate the repository.
+  - Files with strange line endings:           the included .gitattributes already handles it (iniciar.bat stays CRLF).
+
+
+GOOD PRACTICES
+--------------
+  - Answer Issues politely and ask for the information listed in FAQ.txt (section 11).
+  - Review Pull Requests before merging them; never run code you do not understand.
+  - Keep the project about neutral tools. Do not accept contributions that add catalogs of pirated content.
