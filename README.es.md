@@ -25,6 +25,13 @@ Cliente de torrents con antivirus integrado. Interfaz negra y verde (con modo cl
   Si un enlace lleva a una página con temporizador o captcha, Torrentwolf lo avisa («Abrir web») en vez de
   saltarse esos pasos: consigue el enlace directo en el navegador y cópialo.
 - **Torrents**: magnets y archivos .torrent (antes «Descargas»).
+- **YouTube (MP4 / MP3)**: pega el enlace de un vídeo, elige **MP4** (Mejor, 1080p, 720p, 480p, 360p) o **MP3** (320/192/128 kbps) y pulsa «Descargar».
+  Barra de progreso, pausa/reanudación, varios vídeos en cola y análisis antivirus al terminar (la misma alerta de tres
+  opciones). Usa [yt-dlp](https://github.com/yt-dlp/yt-dlp); `ffmpeg` viene con el paquete `imageio-ffmpeg` y, si tu PC no
+  tiene un motor de JavaScript, Torrentwolf baja solo uno portátil (Deno) la primera vez. Solo vídeos sueltos (sin listas
+  de reproducción). Si YouTube cambia algo y las descargas empiezan a fallar, pulsa «Actualizar motor» y reinicia.
+  Los archivos van a `Descargas\YouTube` (se cambia con «Cambiar»). Descarga solo contenido tuyo, de dominio público,
+  con licencia Creative Commons o con permiso del autor: las condiciones de YouTube no permiten bajar vídeos sin autorización.
 - **Películas**: índice para consultar (carátula, nombre con fecha, p. ej. «19 nov. 2026», nota de IMDb, sinopsis,
   género y duración) con buscador y filtros Estrenos / Populares / Mejor valoradas. No descarga nada.
   **No necesita ninguna clave**: el catálogo sale de Wikidata (carátulas de Wikimedia Commons, sinopsis de
@@ -54,4 +61,4 @@ Antivirus → «Probar la alerta» (crea un archivo EICAR inofensivo).
 
 ## Aviso legal
 Torrentwolf es un cliente de descargas: solo descarga lo que tú le indicas. Eres responsable de respetar los derechos
-de autor y las leyes de tu país. El proyecto no incluye ni enlaza catálogos de contenido protegido.
+de autor y las leyes de tu país. El proyecto no incluye ni enlaza catálogos de contenido protegido. La sección YouTube es para vídeos tuyos, de dominio público, con licencia Creative Commons o con permiso para guardarlos: las condiciones de YouTube no permiten descargar vídeos sin autorización. No salta protecciones DRM ni inicia sesión en ninguna cuenta.

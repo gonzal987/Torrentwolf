@@ -15,7 +15,7 @@ set "PYW=pythonw"
 
 :tengopython
 echo Usando: %PY%
-%PY% -c "import libtorrent, customtkinter, PIL" >nul 2>nul
+%PY% -c "import libtorrent, customtkinter, PIL, yt_dlp, imageio_ffmpeg" >nul 2>nul
 if not errorlevel 1 goto arrancar
 
 echo Instalando dependencias, espera un momento...
